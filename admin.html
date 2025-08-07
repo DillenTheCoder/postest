@@ -1,0 +1,1386 @@
+ <style>
+    /* ==================== */
+    /* BASE STYLES          */
+    /* ==================== */
+    body {
+        font-family: 'Urbanist', sans-serif;
+        background: #1E1E1E;
+        margin: 0;
+        padding: 0;
+        color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* ==================== */
+    /* TYPOGRAPHY           */
+    /* ==================== */
+    .stats-box h3,
+    .graph-container h2,
+    .summary-box h3,
+    .product-section h3,
+    .add-products-container h2,
+    .existing-products-container h2 {
+        color: #4CAF50;
+        font-weight: bold;
+    }
+
+    .stats-box h3 {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .graph-container h2 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .summary-box h3 {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .stats-box p,
+    .summary-box p {
+        font-size: 1.2rem;
+        margin: 0;
+        color: #FFFFFF;
+    }
+
+    /* ==================== */
+    /* HEADER STYLES        */
+    /* ==================== */
+    .admin-header {
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        border-bottom: 3px solid #4CAF50;
+        backdrop-filter: blur(20px);
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        color: #4CAF50;
+    }
+
+    /* ==================== */
+    /* LAYOUT CONTAINERS    */
+    /* ==================== */
+    .admin-container {
+        width: 90%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 20px;
+        flex: 1;
+    }
+
+    .stats-container {
+        display: flex;
+        justify-content: space-around;
+        gap: 10px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .graphs-wrapper {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .summary-container {
+        display: flex;
+        justify-content: space-around;
+        gap: 10px;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .tab-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* ==================== */
+    /* CARD COMPONENTS      */
+    /* ==================== */
+    .stats-box {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        min-width: 150px;
+        max-width: 200px;
+        height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stats-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .graph-container {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        height: auto;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .summary-box {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        flex: 1;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ==================== */
+    /* BUTTONS & CONTROLS   */
+    /* ==================== */
+    .tab-button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #FFFFFF;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .tab-button.active {
+        background: #4CAF50;
+        color: #FFFFFF;
+    }
+
+    .tab-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .reset-sales-data {
+        background: #FF0000;
+        width: 100%;
+        font-size: 15px;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .reset-sales-data:hover {
+        background: #a90000;
+        transform: translateY(-2px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .cash-up-button {
+        background: #4CAF50;
+        width: 100%;
+        font-size: 15px;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .returnbutton {
+        width: 150px;
+        height:30px;
+        font-size: 15px;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        background-color: red;
+    }
+
+    .returnbutton:hover {
+        transition: .2s;
+        box-shadow: rgba(255, 255, 255, 0.568) 0px 5px 5px;
+    }
+
+    /* ==================== */
+    /* PRODUCT MANAGEMENT   */
+    /* ==================== */
+    .product-section {
+        margin-bottom: 30px;
+    }
+
+    .product-section h3 {
+        font-size: 1rem;
+        color: #ffeb3b;
+        margin-bottom: 10px;
+    }
+
+    .add-products-container {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .add-products-container h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .add-products-container label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        color: #4CAF50;
+    }
+
+    .add-products-container input,
+    .add-products-container select,
+    .add-products-container button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: none;
+        font-size: 0.9rem;
+        background: rgb(255, 255, 255);
+        color: #000000;
+        transition: background 0.3s ease;
+    }
+
+    .add-products-container input:focus,
+    .add-products-container select:focus,
+    .add-products-container button:focus {
+        background: rgba(255, 255, 255, 0.2);
+        outline: none;
+    }
+
+    .add-products-container button {
+        background: #4CAF50;
+        color: #FFFFFF;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .add-products-container button:hover {
+        background: #388E3C;
+        transform: translateY(-2px);
+    }
+
+    /* Existing Products */
+    .existing-products-container {
+        width: 100%;
+        max-width: 1200px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .subcategory {
+        margin-bottom: 25px;
+    }
+
+    .subcategory-header {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #4CAF50;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Product List */
+    .product-list {
+        display: flex;
+        gap: 15px;
+        padding: 10px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #4CAF50 #2a2a2a;
+    }
+
+    .product-list::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .product-list::-webkit-scrollbar-thumb {
+        background-color: #4CAF50;
+        border-radius: 4px;
+    }
+
+    .product-list::-webkit-scrollbar-track {
+        background-color: #2a2a2a;
+    }
+
+    /* ==================== */
+    /* PRODUCT CARD STYLES  */
+    /* ==================== */
+    .product-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .product-card img {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin: 0 auto 6px;
+    }
+
+    .product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .product-card .product-info .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #4CAF50;
+        margin: 0;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .product-price {
+        font-size: 15px;
+        color: #FFFFFF;
+        margin-top: 5px;
+    }
+
+    .stock-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 4px 0;
+    }
+
+    .stock-quantity {
+        font-size: 15px;
+        font-weight: bold;
+        padding: 3px 8px;
+        border-radius: 12px;
+        background: rgba(76, 175, 80, 0.2);
+        color: #4CAF50;
+        display: inline-block;
+    }
+
+    .stock-quantity.low-stock {
+        background: rgba(255, 0, 0, 0.2);
+        color: #FF5252;
+        animation: pulse 1.5s infinite;
+    }
+
+    .quantity-control {
+        width: 100%;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-align: center;
+        font-size: 15px;
+        margin: 4px 0;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+        margin-top: 6px;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 5px 8px;
+        border: none;
+        border-radius: 5px;
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .update-btn {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .update-btn:hover {
+        background: #388E3C;
+        transform: translateY(-1px);
+    }
+
+    .delete-btn {
+        background: #f44336;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background: #d32f2f;
+        transform: translateY(-1px);
+    }
+
+    .quantity-display {
+        margin: 5px 0;
+        font-weight: bold;
+        font-size: 0.8rem;
+        padding: 3px 8px;
+        border-radius: 12px;
+        background: rgba(76, 175, 80, 0.2);
+        display: inline-block;
+        color: #4CAF50;
+    }
+
+    .quantity-display.low-stock {
+        background: rgba(255, 0, 0, 0.2);
+        color: #FF5252;
+        animation: pulse 1.5s infinite;
+    }
+
+    .quantity-controls {
+        display: flex;
+        gap: 5px;
+        margin: 8px 0;
+        align-items: center;
+    }
+
+    .quantity-controls input {
+        width: 50px;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-align: center;
+    }
+
+    .quantity-controls button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 8px;
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .quantity-controls button:hover {
+        background: #388E3C;
+        transform: translateY(-1px);
+    }
+
+    /* ==================== */
+    /* LOGIN OVERLAY        */
+    /* ==================== */
+
+    #login-overlay .login-container {
+        display: flex;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0px 50px 30px 10px rgba(0, 0, 0, 0.3);
+        max-width: 800px;
+        width: 90%;
+    }
+
+    #login-overlay .login-image {
+        flex: 1;
+        background: url('./assets/weed.jpg') no-repeat center center/cover;
+    }
+
+    #login-overlay .login-form {
+        flex: 1;
+        padding: 30px;
+        text-align: center;
+    }
+
+    #login-overlay h2 {
+        color: #4CAF50;
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    #login-overlay input {
+        padding: 10px;
+        margin: 10px 0;
+        width: 100%;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.1);
+        color: #FFFFFF;
+        transition: background 0.3s ease;
+    }
+
+    #login-overlay input:focus {
+        background: rgba(255, 255, 255, 0.2);
+        outline: none;
+    }
+
+    #login-overlay button {
+        margin-top: 20px;
+        width: 120px;
+        height: 30px;
+        font-size: 17px;
+        background: #4CAF50;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #login-overlay button:hover {
+        background: #388E3C;
+        transform: translateY(-5px);
+    }
+
+    #error-message {
+        color: #FF0000;
+        margin-top: 10px;
+        display: none;
+    }
+
+    /* ==================== */
+    /* CANVAS STYLES        */
+    /* ==================== */
+    canvas {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 400px;
+    }
+
+    /* ==================== */
+    /* ANIMATIONS           */
+    /* ==================== */
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+
+    /* ==================== */
+    /* RESPONSIVE DESIGN    */
+    /* ==================== */
+    @media (max-width: 768px) {
+        .product-card {
+            width: 140px;
+            padding: 10px;
+        }
+        
+        .product-card img {
+            width: 120px;
+            height: 120px;
+        }
+        
+        .product-card .product-info .product-name {
+            font-size: 0.65rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .graph-container {
+            width: 48%;
+        }
+    }
+</style>
+</style>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+    <!-- Admin Panel -->
+<div class="admin-header">
+        <h1 class="admin-heading">Admin Panel</h1>
+    </div>
+<div class="admin-container">
+        <!-- Stats Boxes -->
+        <div class="stats-container">
+            <div class="stats-box">
+                <h3>GRAMS DISTRIBUTED</h3>
+                <p id="total-sales">0</p>
+            </div>
+            <div class="stats-box">
+                <h3>INCOME</h3>
+                <p id="total-revenue">0.00</p>
+            </div>
+            <div class="stats-box">
+                <h3>Customers</h3>
+                <p id="total-customers">0</p>
+            </div>
+            <div class="stats-box">
+                <h3>Average Spend</h3>
+                <p id="average-spend">R0.00</p>
+            </div>
+            <div class="stats-box">
+                <h3>Total Card Sales</h3>
+                <p id="total-card-sales">R0.00</p>
+            </div>
+            <div class="stats-box">
+                <h3>Total Cash Sales</h3>
+                <p id="total-cash-sales">R0.00</p>
+            </div>
+        </div>
+
+        <!-- Graphs Wrapper -->
+        <div class="graphs-wrapper">
+            <!-- Weed Sales Graph -->
+            <div class="graph-container">
+                <h2>Cannabis Distributed</h2>
+                <canvas id="weedSalesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button class="reset-sales-data" onclick="resetSalesData()">Reset Sales Data</button>
+        <button class="cash-up-button" onclick="generateCashUpPDF()">Cash Up</button>
+
+        <!-- Add Product Form -->
+<!-- In the "Add New Product" form section of admin.html -->
+<div class="add-products-container">
+    <h2>Add New Product</h2>
+    <form id="addProductForm">
+        <label for="productName">Product Name:</label>
+        <input type="text" id="productName" name="productName" required>
+
+        <label for="productType">Product Type:</label>
+        <select id="productType" name="productType" required onchange="toggleSubcategory()">
+            <option value="weed">Cannabis</option>
+        </select>
+
+        <!-- Subcategory for Weed -->
+        <div id="weedSubcategory">
+            <label for="weedCategory">Cannabis Category:</label>
+            <select id="weedCategory" name="weedCategory" onchange="updatePriceLabel()">
+                <option value="strain">Cannabis Strain</option>
+                <option value="edible">Edible</option>
+                <option value="weed_accessory">Accessory</option>
+            </select>
+        </div>
+
+        <!-- Price Label -->
+        <label for="productPrice" id="priceLabel">Price per Gram (R):</label>
+        <input type="number" id="productPrice" name="productPrice" step="0.01" required>
+
+        <!-- Add Quantity Field -->
+        <label for="productQuantity">Initial Stock Quantity:</label>
+        <input type="number" id="productQuantity" name="productQuantity" min="0" value="0" required>
+
+        <label for="productImage">Product Image:</label>
+        <input type="file" id="productImage" name="productImage" accept="image/*" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+</div>
+
+ 
+
+        <!-- Existing Products -->
+        <div class="existing-products-container">
+            <h2>Existing Products</h2>
+            
+            <!-- Cannabis Products Section -->
+            <div class="product-section">
+                
+                <!-- Strains -->
+                <div class="subcategory">
+                    <h4 class="subcategory-header">Strains</h4>
+                    <div class="product-list" id="weedStrainsList"></div>
+                </div>
+                
+                <!-- Edibles -->
+                <div class="subcategory">
+                    <h4 class="subcategory-header">Edibles</h4>
+                    <div class="product-list" id="weedEdiblesList"></div>
+                </div>
+                
+                <!-- Weed Accessories -->
+                <div class="subcategory">
+                    <h4 class="subcategory-header">Accessories</h4>
+                    <div class="product-list" id="weedAccessoriesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Global sales data
+        let salesData = {
+            totalSales: parseInt(localStorage.getItem("totalSales")) || 0,
+            totalRevenue: parseFloat(localStorage.getItem("totalRevenue")) || 0,
+            totalCustomers: parseInt(localStorage.getItem("totalCustomers")) || 0,
+            totalGramsSold: parseFloat(localStorage.getItem("totalGramsSold")) || 0,
+            totalCardSales: parseFloat(localStorage.getItem("totalCardSales")) || 0,
+            totalCashSales: parseFloat(localStorage.getItem("totalCashSales")) || 0,
+            weedSalesData: JSON.parse(localStorage.getItem("weedSalesData")) || new Array(24).fill(0)
+        };
+
+        // Chart.js instance
+        let weedSalesChart;
+
+
+
+
+        // Initialize Chart.js graph
+        function initializeCharts() {
+            const weedCtx = document.getElementById('weedSalesChart').getContext('2d');
+            weedSalesChart = new Chart(weedCtx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({ length: 24 }, (_, i) => `${i}:00`),
+                    datasets: [{
+                        label: 'Cannabis Customers',
+                        data: salesData.weedSalesData,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: { beginAtZero: true },
+                        x: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+ 
+async function generateCashUpPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p', 'mm', 'a4');
+  doc.setFont("helvetica", "normal");
+
+  // Load logo
+  try {
+    const logoPath = 'assets/logo.jpg';
+    const logoDataURL = await loadImageAsDataURL(logoPath);
+    doc.addImage(logoDataURL, 'JPEG', 10, 10, 30, 15);
+  } catch (error) {
+    console.error('Could not load logo:', error);
+  }
+
+  const now = new Date();
+  const formattedDate = now.toLocaleDateString();
+  const formattedTime = now.toLocaleTimeString();
+
+  // Summary Section
+  doc.setFontSize(18);
+  doc.text('Daily Cash Up Report:', 10, 20);
+
+  doc.setFontSize(12);
+  doc.text(`Date: ${formattedDate}`, 130, 20);
+  doc.text(`Time: ${formattedTime}`, 130, 30);
+
+  doc.text(`- Total Grams Sold: ${salesData.totalGramsSold.toFixed(2)}`, 10, 35);
+  doc.text(`- Total Revenue: R${salesData.totalRevenue.toFixed(2)}`, 10, 45);
+  doc.text(`- Total Customers: ${salesData.totalCustomers}`, 10, 55);
+  doc.text(`- Average Spend: R${calculateAverageSpend().toFixed(2)}`, 10, 65);
+  doc.text(`- Total Card Sales: R${salesData.totalCardSales.toFixed(2)}`, 10, 75);
+  doc.text(`- Total Cash Sales: R${salesData.totalCashSales.toFixed(2)}`, 10, 85);
+
+  // Graph
+  const graphContainer = document.querySelector('.graph-container');
+  const graphCanvas = await html2canvas(graphContainer, { scale: 2 });
+  const graphImg = graphCanvas.toDataURL('image/png');
+  doc.addImage(graphImg, 'PNG', 10, 120, 180, 100);
+
+  // --- Products Sold Today ---
+  const transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+  const todayStr = new Date().toLocaleDateString();
+  const todaySales = transactions.filter(sale => {
+    const saleDate = new Date(sale.time).toLocaleDateString();
+    return saleDate === todayStr;
+  });
+
+  const productTotals = {};
+  todaySales.forEach(sale => {
+    sale.products.forEach(item => {
+      productTotals[item.name] = (productTotals[item.name] || 0) + item.quantity;
+    });
+  });
+
+  let startY = 240;
+  doc.setFontSize(14);
+  doc.text("Products Sold Today", 10, startY);
+  startY += 8;
+  doc.setFontSize(12);
+
+  const colCount = 3;
+  const colWidth = 60;
+  const rowHeight = 7;
+  const marginLeft = 10;
+  let x = marginLeft, y = startY, colIndex = 0;
+
+  const productsArray = Object.entries(productTotals).sort((a, b) => a[0].localeCompare(b[0]));
+  for (let i = 0; i < productsArray.length; i++) {
+    const [name, qty] = productsArray[i];
+    doc.text(`${name} x${qty}`, x, y);
+    colIndex++;
+    if (colIndex >= colCount) {
+      colIndex = 0;
+      x = marginLeft;
+      y += rowHeight;
+    } else {
+      x += colWidth;
+    }
+
+    if (y > 280) {
+      doc.addPage();
+      y = 20;
+      doc.setFontSize(14);
+      doc.text("Products Sold Today (Continued)", 10, y);
+      y += 8;
+      doc.setFontSize(12);
+      x = marginLeft;
+      colIndex = 0;
+    }
+  }
+
+  // --- Detailed Transactions Table ---
+  doc.addPage();
+
+  const headerY = 30;
+  const rowHeightDetail = 6;
+  const tableLeft = 10;
+  const tableRight = 200;
+  const maxRowsPerPage = 50;
+
+  const columns = [
+    { title: 'Rolling Class', x: 10, width: 40 },
+    { title: 'Strain Education', x: 50, width: 50 },
+    { title: 'Rig Education', x: 100, width: 50 },
+    { title: 'Total', x: 150, width: 50 },
+  ];
+
+  function drawTableHeaderAndLines() {
+    doc.setFontSize(12);
+    columns.forEach(col => {
+      doc.text(col.title, col.x + 2, headerY - 2);
+    });
+    doc.setLineWidth(0.2);
+    for (let i = 0; i <= maxRowsPerPage; i++) {
+      const yLine = headerY + i * rowHeightDetail;
+      doc.line(tableLeft, yLine, tableRight, yLine);
+    }
+    doc.line(tableLeft, headerY, tableLeft, headerY + maxRowsPerPage * rowHeightDetail);
+    doc.line(tableRight, headerY, tableRight, headerY + maxRowsPerPage * rowHeightDetail);
+    columns.forEach(col => {
+      if (col !== columns[columns.length - 1]) {
+        doc.line(col.x + col.width, headerY, col.x + col.width, headerY + maxRowsPerPage * rowHeightDetail);
+      }
+    });
+  }
+
+  doc.setFontSize(12);
+  doc.text("Name: ____________________________", 10, 15);
+  doc.text("Date: ____________________________", 130, 15);
+  drawTableHeaderAndLines();
+
+  function buildCategoryString(map, type) {
+    let parts = [];
+    for (const [price, qty] of Object.entries(map)) {
+      const p = parseFloat(price);
+      if (type === "rolling") {
+        if (p === 30 && qty >= 4) {
+          const sets = Math.floor(qty / 4), rem = qty % 4;
+          if (sets > 0) parts.push(`${sets}x100`);
+          if (rem > 0) parts.push(`${rem}x30`);
+        } else if (p === 50 && qty >= 4) {
+          const sets = Math.floor(qty / 4), rem = qty % 4;
+          if (sets > 0) parts.push(`${sets}x150`);
+          if (rem > 0) parts.push(`${rem}x50`);
+        } else {
+          parts.push(`${qty}x${p}`);
+        }
+      } else {
+        parts.push(`${qty}x${p}`);
+      }
+    }
+    return parts.join(' ') || '-';
+  }
+
+  let yRow = headerY + rowHeightDetail - 2;
+  let rowsOnPage = 0;
+  let currentIndex = 0;
+
+  doc.setFontSize(10);
+
+  while (currentIndex < todaySales.length) {
+    const sale = todaySales[currentIndex];
+    let rollingMap = {}, strainMap = {}, rigMap = {}, edibleMap = {};
+    let totalPrice = 0;
+
+    sale.products.forEach(p => {
+      const price = parseFloat(p.totalPrice) / parseFloat(p.quantity);
+      const name = p.name.toLowerCase();
+      let map;
+
+      if (name.includes("joint") || name.includes("pre roll")) {
+        map = rollingMap;
+      } else if (name.includes("rig") || name.includes("bong") || name.includes("dab") || name.includes("pipe") || p.type === "weed_accessory") {
+        map = rigMap;
+      } else if (name.includes("edible")) {
+        map = edibleMap;
+      } else {
+        map = strainMap;
+      }
+      map[price] = (map[price] || 0) + p.quantity;
+    });
+
+    for (const [price, qty] of Object.entries(rollingMap)) {
+      const p = parseFloat(price);
+      if (p === 30 && qty >= 4) {
+        const sets = Math.floor(qty / 4), rem = qty % 4;
+        totalPrice += sets * 100 + rem * p;
+      } else if (p === 50 && qty >= 4) {
+        const sets = Math.floor(qty / 4), rem = qty % 4;
+        totalPrice += sets * 150 + rem * p;
+      } else {
+        totalPrice += qty * p;
+      }
+    }
+
+    [rigMap, strainMap, edibleMap].forEach(map => {
+      for (const [price, qty] of Object.entries(map)) {
+        totalPrice += qty * parseFloat(price);
+      }
+    });
+
+    const rollingStr = buildCategoryString(rollingMap, "rolling");
+    const strainStr = buildCategoryString(strainMap);
+    const rigStr = buildCategoryString(rigMap);
+
+    let totalText;
+    if (sale.paymentMethod === "split") {
+      totalText = `${sale.cashAmount.toFixed(0)}V|${sale.cardAmount.toFixed(0)}*`;
+    } else if (sale.paymentMethod === "cash") {
+      totalText = `${totalPrice.toFixed(0)}V`;
+    } else {
+      totalText = `${totalPrice.toFixed(0)}*`;
+    }
+
+    doc.text(rollingStr, columns[0].x + 2, yRow);
+    doc.text(strainStr, columns[1].x + 2, yRow);
+    doc.text(rigStr, columns[2].x + 2, yRow);
+    doc.text(totalText, columns[3].x + 2, yRow);
+
+    yRow += rowHeightDetail;
+    rowsOnPage++;
+    currentIndex++;
+
+    if (rowsOnPage >= maxRowsPerPage && currentIndex < todaySales.length) {
+      doc.addPage();
+      doc.setFontSize(12);
+      doc.text("Name: ____________________________", 10, 15);
+      doc.text("Date: ____________________________", 130, 15);
+      drawTableHeaderAndLines();
+      yRow = headerY + rowHeightDetail - 2;
+      rowsOnPage = 0;
+    }
+  }
+
+  if (todaySales.length > 0) {
+    const lineY = yRow - rowHeightDetail + 2;
+    doc.setDrawColor(0, 128, 0);
+    doc.setLineWidth(0.8);
+    doc.line(tableLeft, lineY, tableRight, lineY);
+
+    const totalsY = lineY + 6;
+    doc.setFontSize(10).setTextColor(0, 0, 0).setFont("helvetica", "normal");
+    doc.text(`${salesData.totalCardSales.toFixed(0)}*`, columns[1].x + 2, totalsY);
+    doc.text(`${salesData.totalCashSales.toFixed(0)}V`, columns[2].x + 2, totalsY);
+    doc.setFont(undefined, 'bold');
+    doc.text(`${(salesData.totalCardSales + salesData.totalCashSales).toFixed(0)}T`, columns[3].x + 2, totalsY);
+    doc.setFont(undefined, 'normal');
+  }
+
+  // Save
+  doc.save(`cash_up_report_${formattedDate.replace(/\//g, '-')}.pdf`);
+}
+
+
+
+
+// Helper function to load image as data URL
+async function loadImageAsDataURL(imagePath) {
+  return new Promise((resolve, reject) => {
+    try {
+      const { app } = require('electron').remote;
+      const path = require('path');
+      const fs = require('fs');
+      
+      const fullPath = path.join(app.getAppPath(), imagePath);
+      const imageData = fs.readFileSync(fullPath);
+      const base64 = imageData.toString('base64');
+      const mimeType = imagePath.endsWith('.png') ? 'image/png' : 'image/jpeg';
+      resolve(`data:${mimeType};base64,${base64}`);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+
+
+        
+
+
+
+        // Update the UI
+        function updateUI() {
+            document.getElementById("total-sales").textContent = salesData.totalGramsSold.toFixed(2);
+            document.getElementById("total-revenue").textContent = `R${salesData.totalRevenue.toFixed(2)}`;
+            document.getElementById("total-customers").textContent = salesData.totalCustomers;
+            document.getElementById("average-spend").textContent = `R${calculateAverageSpend().toFixed(2)}`;
+            document.getElementById("total-card-sales").textContent = `R${salesData.totalCardSales.toFixed(2)}`;
+            document.getElementById("total-cash-sales").textContent = `R${salesData.totalCashSales.toFixed(2)}`;
+
+            weedSalesChart.data.datasets[0].data = salesData.weedSalesData;
+            weedSalesChart.update();
+        }
+
+        function calculateAverageSpend() {
+            return salesData.totalCustomers === 0 ? 0 : salesData.totalRevenue / salesData.totalCustomers;
+        }
+
+        // Update stats on sale
+function updateStatsOnSale(saleData) {
+    salesData.totalSales += 1;
+    salesData.totalRevenue += parseFloat(saleData.totalAmount);
+    salesData.totalCustomers += 1;
+    salesData.totalGramsSold += parseFloat(saleData.gramsSold || 0);
+
+    // Handle split payments
+    if (saleData.paymentMethod === "split") {
+        // Add cash portion to cash sales
+        salesData.totalCashSales += parseFloat(saleData.cashAmount || 0);
+        // Add card portion to card sales
+        salesData.totalCardSales += parseFloat(saleData.cardAmount || 0);
+    } 
+    // Handle pure card payments
+    else if (saleData.paymentMethod === "card") {
+        salesData.totalCardSales += parseFloat(saleData.totalAmount);
+    } 
+    // Handle pure cash payments
+    else {
+        salesData.totalCashSales += parseFloat(saleData.totalAmount);
+    }
+
+    const currentHour = new Date().getHours();
+    salesData.weedSalesData[currentHour] += 1;
+
+    // Save updated totals
+    localStorage.setItem("totalSales", salesData.totalSales);
+    localStorage.setItem("totalRevenue", salesData.totalRevenue);
+    localStorage.setItem("totalCustomers", salesData.totalCustomers);
+    localStorage.setItem("totalGramsSold", salesData.totalGramsSold);
+    localStorage.setItem("totalCardSales", salesData.totalCardSales);
+    localStorage.setItem("totalCashSales", salesData.totalCashSales);
+    localStorage.setItem("weedSalesData", JSON.stringify(salesData.weedSalesData));
+
+    updateUI();
+}
+
+
+        // Check for new sales
+function checkForNewSales() {
+    const saleData = JSON.parse(localStorage.getItem("latestSale"));
+    if (saleData) {
+        updateStatsOnSale(saleData);
+        localStorage.removeItem("latestSale"); // <-- removes right after processing
+    }
+}
+
+        setInterval(checkForNewSales, 1000);
+
+        // Add this near your existing interval check
+setInterval(function() {
+    if (localStorage.getItem("stockUpdated")) {
+        loadExistingProducts(); // Refresh product list
+        localStorage.removeItem("stockUpdated");
+    }
+}, 1000); // Check every second for stock updates
+
+        // Handle form submission for adding a new product
+// In the form submission handler for adding products
+// Replace the existing form submission handler with this:
+document.getElementById("addProductForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const productName = document.getElementById("productName").value;
+    const weedCategory = document.getElementById("weedCategory").value;
+    const productPrice = document.getElementById("productPrice").value;
+    const productQuantity = document.getElementById("productQuantity").value;
+    const productImage = document.getElementById("productImage").files[0];
+
+    if (!productName || !productPrice || !productImage || !productQuantity) {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    try {
+        // Compress the image before saving it
+        const compressedImage = await compressImage(productImage, {
+            quality: 0.6,
+            maxWidth: 600,
+            maxHeight: 600
+        });
+
+        const product = {
+            id: Date.now(),
+            name: productName,
+            type: weedCategory,
+            price: productPrice,
+            quantity: parseInt(productQuantity),
+            image: compressedImage,  // save compressed image base64 here
+            salesCount: 0
+        };
+
+        let products = JSON.parse(localStorage.getItem("products")) || [];
+        products.push(product);
+        localStorage.setItem("products", JSON.stringify(products));
+
+        alert("Product added successfully!");
+        document.getElementById("addProductForm").reset();
+        loadExistingProducts();
+    } catch (error) {
+        console.error("Error compressing image:", error);
+        alert("Failed to process image. Please try again.");
+    }
+});
+
+
+// Add this compression function to your script
+async function compressImage(file, options ={}) {
+    const { quality = 0.6, maxWidth = 600, maxHeight = 600 } = options;
+    
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+
+                // Calculate new dimensions while maintaining aspect ratio
+                if (width > maxWidth || height > maxHeight) {
+                    const ratio = Math.min(maxWidth / width, maxHeight / height);
+                    width = Math.floor(width * ratio);
+                    height = Math.floor(height * ratio);
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                // Convert to JPEG (smaller than PNG) with specified quality
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+        // Load existing products
+// In the loadExistingProducts() function
+function loadExistingProducts() {
+    const products = JSON.parse(localStorage.getItem('products')) || [];
+    
+    document.getElementById("weedStrainsList").innerHTML = "";
+    document.getElementById("weedEdiblesList").innerHTML = "";
+    document.getElementById("weedAccessoriesList").innerHTML = "";
+
+    products.forEach((product) => {
+        const productCard = document.createElement("div");
+        productCard.className = "product-card";
+
+        // Determine quantity display color
+        const quantityClass = product.quantity <= 5 ? "low-stock" : "";
+        
+productCard.innerHTML = `
+    <img src="${product.image}" alt="${product.name}">
+        <h3 class="product-name">${product.name}</h3>
+    <div class="product-info">
+        <p class="product-price">R${product.price}</p>
+        <div class="stock-info">
+            <span class="stock-quantity ${quantityClass}">${product.quantity || 0} in stock</span>
+        </div>
+        <input type="number" class="quantity-control" id="qty-${product.id}" min="0" value="${product.quantity || 0}">
+        <div class="action-buttons">
+            <button class="action-btn update-btn" onclick="updateProductQuantity(${product.id})">Update</button>
+            <button class="action-btn delete-btn" onclick="deleteProduct(${product.id})">Delete</button>
+        </div>
+    </div>
+`;
+
+        if (product.type === "strain" || product.type === "joint") {
+            document.getElementById("weedStrainsList").appendChild(productCard);
+        } else if (product.type === "edible") {
+            document.getElementById("weedEdiblesList").appendChild(productCard);
+        } else if (product.type === "weed_accessory") {
+            document.getElementById("weedAccessoriesList").appendChild(productCard);
+        }
+    });
+}
+
+// Add this function to update product quantities
+function updateProductQuantity(productId) {
+    const newQuantity = parseInt(document.getElementById(`qty-${productId}`).value);
+    if (isNaN(newQuantity) || newQuantity < 0) {
+        alert("Please enter a valid quantity");
+        return;
+    }
+
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+    products = products.map(product => {
+        if (product.id === productId) {
+            return {...product, quantity: newQuantity};
+        }
+        return product;
+    });
+
+    localStorage.setItem("products", JSON.stringify(products));
+    loadExistingProducts();
+}
+
+        // Delete product
+        function deleteProduct(productId) {
+            let products = JSON.parse(localStorage.getItem("products"));
+            products = products.filter(product => product.id !== productId);
+            localStorage.setItem("products", JSON.stringify(products));
+            loadExistingProducts();
+        }
+
+        // Update price label
+        function updatePriceLabel() {
+            const weedCategory = document.getElementById("weedCategory").value;
+            const priceLabel = document.getElementById("priceLabel");
+
+            priceLabel.textContent = weedCategory === "strain" ? "Price per Gram (R):" : "Price per Unit (R):";
+        }
+
+        // Reset sales data
+function resetSalesData() {
+    if (!confirm("Are you sure you want to reset all sales data?")) return;
+
+    salesData = {
+        totalSales: 0,
+        totalRevenue: 0,
+        totalCustomers: 0,
+        totalGramsSold: 0,
+        totalCardSales: 0,
+        totalCashSales: 0,
+        weedSalesData: new Array(24).fill(0)
+    };
+
+    localStorage.removeItem("latestSale");
+    localStorage.removeItem("allSales");
+    localStorage.removeItem("transactions"); // <-- important
+
+    localStorage.setItem("totalSales", 0);
+    localStorage.setItem("totalRevenue", 0);
+    localStorage.setItem("totalCustomers", 0);
+    localStorage.setItem("totalGramsSold", 0);
+    localStorage.setItem("totalCardSales", 0);
+    localStorage.setItem("totalCashSales", 0);
+    localStorage.setItem("weedSalesData", JSON.stringify(salesData.weedSalesData));
+
+    updateUI();
+    alert("Sales data and transactions history have been reset!");
+}
+
+window.onload = function () {
+    // Initialize the admin panel directly
+    initializeCharts();
+    updateUI();
+    loadExistingProducts();
+    checkForNewSales();
+    updatePriceLabel();
+    
+    // Start checking for updates
+    setInterval(checkForNewSales, 1000);
+    setInterval(function() {
+        if (localStorage.getItem("stockUpdated")) {
+            loadExistingProducts();
+            localStorage.removeItem("stockUpdated");
+        }
+    }, 1000);
+};
+    </script>
+</body>
+</html>
